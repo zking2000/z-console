@@ -25,6 +25,13 @@
 ## 开发与运行
 
 ```bash
+# 一键启动（也支持在 Finder 中直接双击 start.command）
+./start.command
+
+# 重新构建后启动 / 热重载开发模式
+./start.command --build
+./start.command --dev
+
 # 安装依赖
 npm install
 
