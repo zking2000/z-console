@@ -15,13 +15,12 @@ async function start() {
       electronProcess = null;
     }
     const electronBin = path.join(root, 'node_modules/.bin/electron');
+    const cleanEnv = { ...process.env, VITE_DEV_SERVER_URL: 'http://localhost:5173' };
+    delete cleanEnv.ELECTRON_RUN_AS_NODE;
     electronProcess = spawn(electronBin, ['.'], {
       cwd: root,
       stdio: 'inherit',
-      env: {
-        ...process.env,
-        VITE_DEV_SERVER_URL: 'http://localhost:5173',
-      },
+      env: cleanEnv,
     });
     electronProcess.on('exit', (code) => {
       if (code !== null && code !== 0) {
