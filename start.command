@@ -67,8 +67,9 @@ fi
 
 # 5. 后台独立启动桌面窗口（关闭终端窗口也不会杀掉 z-console）
 LOG_FILE="/tmp/z-console.log"
-echo "[z-console] 正在启动 z-console 桌面端（日志：$LOG_FILE）..."
-nohup "$SCRIPT_DIR/node_modules/.bin/electron" "$SCRIPT_DIR" >"$LOG_FILE" 2>&1 </dev/null &
-disown || true
+echo "[z-console] 正在启动 z-console 桌面端（日志：${LOG_FILE}）..."
+nohup "${SCRIPT_DIR}/node_modules/.bin/electron" "${SCRIPT_DIR}" >"${LOG_FILE}" 2>&1 </dev/null &
+disown 2>/dev/null || true
+sleep 0.5
 
 echo "[z-console] 已启动！"
